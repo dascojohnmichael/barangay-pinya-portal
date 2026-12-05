@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Barangay Pinya — Labo, Camarines Norte</title>
+<meta name="description" content="Official website of Barangay Pinya, Labo, Camarines Norte. Register as a resident, request certificates and reserve barangay facilities online." />
+<link rel="icon" href="/pinya_logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #12507f;
+    --blue-deep: #0b3a5e;
+    --gold: #e9b422;
+    --gold-deep: #c99508;
+    --leaf: #2f6b3a;
+    --mist: #f2f6f9;
+    --paper: #ffffff;
+    --ink: #17212b;
+    --muted: #55626f;
+    --line: #d9e2ea;
+    --red: #b42b26;
+    --ok: #1f7a45;
+    --radius: 10px;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--mist); line-height: 1.55; font-size: 16px; }
+  img { max-width: 100%; }
+  a { color: var(--blue); }
+  h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.15; margin: 0; color: var(--blue-deep); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: #000; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+  .skip:focus { left: 8px; }
+  :focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- Utility bar ---------- */
+  .topbar { background: var(--blue-deep); color: #dbe8f2; font-size: 0.85rem; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; flex-wrap: wrap; }
+  .topbar .info { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topbar .links { display: flex; gap: 6px; }
+  .topbar button { background: none; border: 0; color: #fff; font: inherit; font-weight: 600; padding: 8px 12px; cursor: pointer; border-radius: 6px; }
+  .topbar button:hover { background: rgba(255,255,255,.12); }
+  .topbar button.accent { background: var(--gold); color: #2b2100; }
+  .topbar button.accent:hover { background: #f4c437; }
+
+  /* ---------- Header + tabs ---------- */
+  .site-head { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .head-row { display: flex; align-items: center; gap: 24px; min-height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex-shrink: 0; }
+  .brand img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .brand b { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--blue-deep); line-height: 1.1; }
+  .brand span { font-size: 0.78rem; color: var(--muted); }
+  .tabs { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; align-self: stretch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { background: none; border: 0; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--muted); padding: 0 14px; cursor: pointer; white-space: nowrap; border-bottom: 4px solid transparent; margin-bottom: -1px; }
+  .tab:hover { color: var(--blue); }
+  .tab[aria-selected="true"] { color: var(--blue-deep); border-bottom-color: var(--gold); }
+  .tab.portal { color: var(--leaf); }
+  @media (max-width: 860px) {
+    .head-row { flex-wrap: wrap; gap: 0; padding-top: 10px; }
+    .tabs { width: 100%; margin-left: 0; min-height: 48px; }
+    .topbar .info span:nth-child(2) { display: none; }
+  }
+
+  /* ---------- Hero (the pineapple-skin lattice) ---------- */
+  .hero { background-color: var(--blue); color: #fff; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(45deg, transparent 47%, rgba(233,180,34,.30) 47% 53%, transparent 53%) 0 0 / 46px 46px,
+      linear-gradient(-45deg, transparent 47%, rgba(233,180,34,.30) 47% 53%, transparent 53%) 0 0 / 46px 46px;
+    mask-image: linear-gradient(100deg, transparent 38%, #000 80%);
+    -webkit-mask-image: linear-gradient(100deg, transparent 38%, #000 80%);
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; padding: 64px 0 112px; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -0.01em; }
+  .hero p.lead { font-size: 1.15rem; max-width: 34em; color: #dcebf6; margin: 18px 0 26px; }
+  .hero .seal { justify-self: center; width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 8px; box-shadow: 0 0 0 8px rgba(233,180,34,.9), 0 24px 60px rgba(0,0,0,.35); }
+  .hero .seal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  @media (max-width: 760px) { .hero .wrap { grid-template-columns: 1fr; padding: 40px 0 96px; } .hero .seal { width: 160px; order: -1; justify-self: start; } }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; border-radius: 999px; padding: 12px 22px; border: 2px solid transparent; cursor: pointer; text-decoration: none; transition: background .15s, transform .15s; }
+  .btn-gold { background: var(--gold); color: #2b2100; }
+  .btn-gold:hover { background: #f4c437; }
+  .btn-line { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+  .btn-line:hover { background: rgba(255,255,255,.14); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: var(--blue-deep); }
+  .btn-quiet { background: #fff; color: var(--blue); border-color: var(--line); }
+  .btn-quiet:hover { border-color: var(--blue); }
+  .btn-sm { padding: 7px 14px; font-size: 0.88rem; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* ---------- Panels ---------- */
+  .panel[hidden] { display: none; }
+  .section { padding: 48px 0; }
+  .page-title { background: var(--paper); border-bottom: 1px solid var(--line); padding: 36px 0 28px; }
+  .page-title p { color: var(--muted); max-width: 46em; margin: 10px 0 0; }
+  .box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* action tiles overlap the hero */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -64px; position: relative; z-index: 2; }
+  .tile { background: var(--paper); border: 1px solid var(--line); border-top: 5px solid var(--gold); border-radius: var(--radius); padding: 20px 22px; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 10px 24px -14px rgba(11,58,94,.45); transition: transform .15s; }
+  .tile:hover { transform: translateY(-3px); }
+  .tile:nth-child(2) { border-top-color: var(--blue); }
+  .tile:nth-child(3) { border-top-color: var(--leaf); }
+  .tile b { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--blue-deep); margin-bottom: 4px; }
+  .tile span { color: var(--muted); font-size: 0.92rem; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: 1fr; margin-top: -56px; } }
+
+  /* lists */
+  .news-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .news-item:last-child { border-bottom: 0; }
+  .news-item time { color: var(--muted); font-size: 0.85rem; }
+  .news-item h3 { margin: 2px 0 6px; }
+  .news-item p { margin: 0; color: #2b3947; }
+  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
+  .facts dt { color: var(--muted); font-size: 0.9rem; }
+  .facts dd { margin: 0; font-weight: 600; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .steps li { counter-increment: step; position: relative; padding-top: 52px; }
+  .steps li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #2b2100; font-family: var(--serif); font-weight: 700; display: grid; place-items: center; font-size: 1.1rem; }
+  .steps b { display: block; font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 4px; }
+  .steps span { color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  /* officials */
+  .captain { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; background: var(--blue-deep); color: #fff; border-radius: var(--radius); padding: 24px 28px; }
+  .captain img { width: 88px; height: 88px; border-radius: 50%; border: 4px solid var(--gold); object-fit: cover; background: #fff; }
+  .captain h3 { color: #fff; font-size: 1.6rem; }
+  .captain p { margin: 4px 0 0; color: #cfe1ef; }
+  .officials { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+  .official { background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--leaf); border-radius: var(--radius); padding: 16px 18px; }
+  .official.staff { border-left-color: var(--blue); }
+  .official b { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--blue-deep); }
+  .official ul { list-style: none; padding: 0; margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .official li { padding: 2px 0; }
+  .official li:first-child { color: var(--ink); font-weight: 600; }
+
+  /* services directory */
+  .dir { margin: 0; padding: 0; list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  .dir li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .dir li:last-child { border-bottom: 0; }
+  .dir b { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); }
+  .dir p { margin: 2px 0 0; color: var(--muted); font-size: 0.94rem; }
+  .pill { display: inline-block; font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: #e7f2ea; color: var(--leaf); }
+  .pill.warn { background: #fff3d1; color: #7a5a00; }
+  .pill.bad { background: #fde7e5; color: var(--red); }
+  .pill.blue { background: #e1eef8; color: var(--blue); }
+  .pill.grey { background: #eceff2; color: var(--muted); }
+  @media (max-width: 600px) { .dir li { grid-template-columns: 1fr; } }
+
+  /* forms */
+  form.stack { display: grid; gap: 14px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 0.92rem; display: grid; gap: 6px; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, select, textarea { font: inherit; padding: 11px 12px; border: 1.5px solid #b9c7d3; border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(233,180,34,.55); border-color: var(--gold-deep); }
+  fieldset { border: 1.5px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0; }
+  legend { font-weight: 600; font-size: 0.92rem; padding: 0 6px; }
+  .choice { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; padding: 6px 0; }
+  .choice input { width: auto; margin-top: 4px; }
+  .msg { min-height: 1.3em; font-size: 0.95rem; font-weight: 600; }
+  .msg.err { color: var(--red); }
+  .msg.good { color: var(--ok); }
+  .notice { border-radius: 8px; padding: 12px 14px; background: #fff7dc; border: 1px solid #f0d77a; color: #5b4400; margin-bottom: 18px; }
+  .notice.info { background: #e8f2fa; border-color: #b8d4ea; color: #0b3a5e; }
+
+  /* segmented sub-tabs inside the portal */
+  .seg { display: inline-flex; background: #e3ebf2; border-radius: 999px; padding: 4px; margin-bottom: 22px; flex-wrap: wrap; }
+  .seg button { background: none; border: 0; font: inherit; font-weight: 600; font-size: 0.92rem; padding: 8px 18px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+  .seg button[aria-selected="true"] { background: #fff; color: var(--blue-deep); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .narrow { width: min(640px, 100%); }
+
+  .valno { font-family: ui-monospace, Consolas, monospace; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: .06em; background: #fff7dc; border: 2px dashed var(--gold-deep); border-radius: 10px; padding: 14px 18px; display: inline-block; color: #2b2100; user-select: all; }
+
+  table.simple { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  table.simple th { text-align: left; font-size: 0.85rem; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  table.simple td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .empty { color: var(--muted); padding: 14px 0; }
+
+  footer { background: var(--blue-deep); color: #cfe1ef; margin-top: 56px; position: relative; }
+  footer::before { content: ""; display: block; height: 14px; background:
+      linear-gradient(45deg, transparent 47%, var(--gold) 47% 53%, transparent 53%) 0 0 / 14px 14px,
+      linear-gradient(-45deg, transparent 47%, var(--gold) 47% 53%, transparent 53%) 0 0 / 14px 14px; opacity: .85; }
+  footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding: 36px 0; }
+  footer h4 { color: #fff; font-size: 1.05rem; margin-bottom: 10px; }
+  footer a { color: #fff; }
+  footer button.linkish { background: none; border: 0; color: #fff; font: inherit; padding: 3px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; display: block; text-align: left; }
+  footer .legal { border-top: 1px solid rgba(255,255,255,.18); padding: 14px 0; font-size: 0.85rem; text-align: center; }
+  @media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } }
+
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; z-index: 60; max-width: 92vw; }
+  .toast.err { background: var(--red); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="info"><span>Purok 1, Brgy. Pinya, Labo, Camarines Norte</span><span>0938-898-0464</span><span>Mon – Fri, 8:00 AM – 5:00 PM</span></div>
+    <div class="links" id="topLinks"></div>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#home" data-go="home">
+      <img src="/pinya_logo.jpg" alt="Barangay Pinya seal" onerror="this.style.visibility='hidden'" />
+      <div><b>Barangay Pinya</b><span>Labo, Camarines Norte</span></div>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Website sections">
+      <button class="tab" role="tab" data-tab="home">Home</button>
+      <button class="tab" role="tab" data-tab="about">About</button>
+      <button class="tab" role="tab" data-tab="officials">Officials</button>
+      <button class="tab" role="tab" data-tab="services">Services</button>
+      <button class="tab" role="tab" data-tab="news">Announcements</button>
+      <button class="tab" role="tab" data-tab="contact">Contact</button>
+      <button class="tab portal" role="tab" data-tab="portal" id="portalTab">Resident Portal</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="panel" id="tab-home" role="tabpanel" hidden>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Barangay Pinya</h1>
+          <p class="lead">Bayanihan starts in our barangay. Register as a resident, request your certificates and reserve the Barangay Hall without waiting in line.</p>
+          <div class="actions">
+            <button class="btn btn-gold" data-go="portal/register">Register as a resident</button>
+            <button class="btn btn-line" data-go="portal/login">Log in</button>
+          </div>
+        </div>
+        <div class="seal"><img src="/pinya_logo.jpg" alt="" onerror="this.style.visibility='hidden'" /></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tiles">
+        <button class="tile" data-go="portal/request"><b>Request a certificate</b><span>Residency, indigency, clearance, Barangay ID and business clearance.</span></button>
+        <button class="tile" data-go="portal/reserve"><b>Reserve a facility</b><span>Barangay Hall, ALS Building and community equipment.</span></button>
+        <button class="tile" data-go="news"><b>Read announcements</b><span>Assemblies, clean-up drives and notices from the barangay.</span></button>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="grid2">
+        <div>
+          <h2>Latest announcements</h2>
+          <div class="box" style="margin-top:16px" id="homeNews"></div>
+          <p style="margin-top:14px"><button class="btn btn-quiet btn-sm" data-go="news">See all announcements</button></p>
+        </div>
+        <aside class="box">
+          <h3>Barangay office</h3>
+          <dl class="facts" style="margin-top:14px">
+            <dt>Punong Barangay</dt><dd id="homeCaptain">—</dd>
+            <dt>Address</dt><dd>Purok 1, Brgy. Pinya, Labo, Camarines Norte</dd>
+            <dt>Phone</dt><dd>0938-898-0464</dd>
+            <dt>Office hours</dt><dd>Monday – Friday, 8:00 AM – 5:00 PM</dd>
+            <dt>Verified residents</dt><dd id="homeCount">—</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="box">
+        <h2>How registration works</h2>
+        <p style="color:var(--muted);margin-top:8px">Anyone can apply online. You become a resident of the portal only after the barangay verifies you.</p>
+        <ol class="steps">
+          <li><b>Register online</b><span>Fill in your details and choose a password. You get a Validation No.</span></li>
+          <li><b>Get verified</b><span>Bring one valid ID and your Validation No. to the Barangay Hall, or ask to be verified by phone or email.</span></li>
+          <li><b>Log in and use the services</b><span>Once verified you receive your Barangay ID number and can request documents and reserve facilities.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="panel" id="tab-about" role="tabpanel" hidden>
+    <div class="page-title"><div class="wrap"><h2>About Barangay Pinya</h2><p>A barangay of the Municipality of Labo, Province of Camarines Norte. The Office of the Punong Barangay serves residents from the Barangay Hall at Purok 1.</p></div></div>
+    <div class="wrap section">
+      <div class="grid2">
+        <div class="box">
+          <h3>The barangay at a glance</h3>
+          <dl class="facts" style="margin-top:16px">
+            <dt>Barangay</dt><dd>Pinya</dd>
+            <dt>Municipality</dt><dd>Labo</dd>
+            <dt>Province</dt><dd>Camarines Norte</dd>
+            <dt>Barangay Hall</dt><dd>Purok 1, Brgy. Pinya</dd>
+            <dt>Punong Barangay</dt><dd id="aboutCaptain">—</dd>
+            <dt>Verified residents on this portal</dt><dd id="aboutCount">—</dd>
+          </dl>
+        </div>
+        <aside class="box">
+          <h3>Your information</h3>
+          <p style="margin-top:10px;color:var(--muted)">What you give when registering is used only to verify that you live in Barangay Pinya and to prepare the documents you ask for. The public part of this website never shows the list of residents.</p>
+          <p style="margin:0;color:var(--muted)">Your password is stored in scrambled form, so even the barangay office cannot read it.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OFFICIALS ================= -->
+  <section class="panel" id="tab-officials" role="tabpanel" hidden>
+    <div class="page-title"><div class="wrap"><h2>Barangay officials</h2><p>The Punong Barangay, the Sangguniang Barangay and the barangay staff.</p></div></div>
+    <div class="wrap section" id="officialsBody"></div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="panel" id="tab-services" role="tabpanel" hidden>
+    <div class="page-title"><div class="wrap"><h2>Barangay services</h2><p>Documents and reservations are for verified residents. Register once, then request everything from your account.</p></div></div>
+    <div class="wrap section">
+      <h3 style="margin-bottom:14px">Certificates and documents</h3>
+      <ul class="dir" id="docList"></ul>
+
+      <h3 style="margin:40px 0 14px">Facilities</h3>
+      <ul class="dir" id="facList"></ul>
+
+      <h3 style="margin:40px 0 14px">Equipment you can borrow</h3>
+      <div class="box" id="eqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= ANNOUNCEMENTS ================= -->
+  <section class="panel" id="tab-news" role="tabpanel" hidden>
+    <div class="page-title"><div class="wrap"><h2>Announcements</h2><p>Notices and events from the Barangay.</p></div></div>
+    <div class="wrap section"><div class="box" id="newsList"></div></div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="panel" id="tab-contact" role="tabpanel" hidden>
+    <div class="page-title"><div class="wrap"><h2>Contact the Barangay</h2><p>Visit the Barangay Hall, or call during office hours.</p></div></div>
+    <div class="wrap section">
+      <div class="box narrow">
+        <dl class="facts">
+          <dt>Address</dt><dd>Purok 1, Brgy. Pinya, Labo, Camarines Norte</dd>
+          <dt>Phone</dt><dd>0938-898-0464</dd>
+          <dt>Office hours</dt><dd>Monday – Friday, 8:00 AM – 5:00 PM</dd>
+          <dt>Official page</dt><dd>Barangay Pinya Official (Facebook)</dd>
+          <dt>Punong Barangay</dt><dd id="contactCaptain">—</dd>
+        </dl>
+        <p style="margin:20px 0 0;color:var(--muted)">For verification, bring one valid ID and your Validation No. The office hours above apply.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESIDENT PORTAL ================= -->
+  <section class="panel" id="tab-portal" role="tabpanel" hidden>
+    <div class="page-title"><div class="wrap"><h2 id="portalTitle">Resident portal</h2><p id="portalSub">Log in to request documents and reserve facilities, or register as a new resident.</p></div></div>
+    <div class="wrap section" id="portalBody"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>Barangay Pinya</h4><p>Purok 1, Brgy. Pinya<br />Labo, Camarines Norte<br />0938-898-0464</p></div>
+    <div><h4>Explore</h4>
+      <button class="linkish" data-go="about">About</button>
+      <button class="linkish" data-go="officials">Officials</button>
+      <button class="linkish" data-go="services">Services</button>
+      <button class="linkish" data-go="news">Announcements</button>
+    </div>
+    <div><h4>Residents</h4>
+      <button class="linkish" data-go="portal/register">Register</button>
+      <button class="linkish" data-go="portal/login">Log in</button>
+      <button class="linkish" data-go="portal/request">Request a document</button>
+      <button class="linkish" data-go="portal/reserve">Reserve a facility</button>
+    </div>
+  </div>
+  <div class="legal">© <span id="year"></span> Barangay Pinya, Labo, Camarines Norte</div>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- helpers ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const today = () => new Date().toISOString().slice(0, 10);
+  const niceDate = iso => {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? new Date(iso + 'T00:00:00') : null;
+    return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : (iso || '');
+  };
+
+  async function api(method, url, body) {
+    try {
+      const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok && data.success !== false, status: res.status, data };
+    } catch (_) {
+      return { ok: false, status: 0, data: { message: 'Cannot reach the barangay server. Check your connection and try again.' } };
+    }
+  }
+
+  let toastTimer;
+  function toast(message, isError) {
+    const el = $('#toast');
+    el.textContent = message;
+    el.className = 'toast' + (isError ? ' err' : '');
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 4500);
+  }
+
+  // ---------- state ----------
+  let pub = { announcements: [], facilities: [], equipment: [], officials: [], bookedDates: [], stats: { residents: 0 } };
+  let me = null;               // resident payload when signed in
+  let current = { tab: 'home', sub: '' };
+
+  const DOCS = [
+    { type: 'Certificate of Residency', text: 'Proof that you live in Barangay Pinya.' },
+    { type: 'Certificate of Indigency', text: 'For assistance programs and fee waivers that need proof of your household situation.' },
+    { type: 'Barangay Clearance', text: 'Certifies that you are a resident in good standing, with no derogatory record in the barangay.' },
+    { type: 'Barangay Identification Card', text: 'Your official Barangay ID.' },
+    { type: 'Barangay Business Clearance', text: 'Needed before a Mayor\'s Permit can be issued for a business in the barangay. Give the business name and location when you request it.' }
+  ];
+
+  // ---------- routing (tabs) ----------
+  const TABS = ['home', 'about', 'officials', 'services', 'news', 'contact', 'portal'];
+
+  function go(target) {
+    const [tab, sub] = String(target).split('/');
+    current = { tab: TABS.includes(tab) ? tab : 'home', sub: sub || '' };
+    if (current.tab !== 'portal') history.replaceState(null, '', '#' + current.tab);
+    else history.replaceState(null, '', '#portal' + (current.sub ? '/' + current.sub : ''));
+    paint();
+    window.scrollTo({ top: 0 });
+  }
+
+  function paint() {
+    $$('.tab').forEach(btn => btn.setAttribute('aria-selected', String(btn.dataset.tab === current.tab)));
+    $$('.panel').forEach(p => { p.hidden = p.id !== 'tab-' + current.tab; });
+    if (current.tab === 'portal') renderPortal();
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab],[data-go]');
+    if (!t) return;
+    if (t.tagName === 'A') e.preventDefault();
+    go(t.dataset.go || t.dataset.tab);
+  });
+
+  // ---------- static renderers ----------
+  function renderTop() {
+    const links = $('#topLinks');
+    links.innerHTML = me
+      ? `<button data-go="portal">${esc(me.resident.fullName.split(' ')[0])}'s portal</button><button id="topLogout">Log out</button>`
+      : `<button data-go="portal/login">Log in</button><button class="accent" data-go="portal/register">Register</button>`;
+    $('#portalTab').textContent = me ? 'My portal' : 'Resident Portal';
+    $('#topLogout')?.addEventListener('click', logout);
+  }
+
+  function captainName() {
+    return pub.officials.find(o => o.role === 'punong')?.name || '—';
+  }
+
+  function renderPublic() {
+    const news = pub.announcements;
+    const newsHTML = items => items.length
+      ? items.map(a => `<article class="news-item"><time>${esc(a.date)}</time><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></article>`).join('')
+      : '<p class="empty">No announcements right now.</p>';
+    $('#homeNews').innerHTML = newsHTML(news.slice(0, 3));
+    $('#newsList').innerHTML = newsHTML(news);
+    ['homeCaptain', 'aboutCaptain', 'contactCaptain'].forEach(id => { $('#' + id).textContent = captainName(); });
+    ['homeCount', 'aboutCount'].forEach(id => { $('#' + id).textContent = String(pub.stats.residents); });
+
+    // officials
+    const captain = pub.officials.find(o => o.role === 'punong');
+    const others = pub.officials.filter(o => o.role !== 'punong');
+    const card = o => {
+      const lines = String(o.lines || '').split('|').filter(Boolean);
+      const staff = o.role === 'secretary' || o.role === 'treasurer';
+      return `<div class="official${staff ? ' staff' : ''}"><b>${esc(o.name)}</b><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+    };
+    $('#officialsBody').innerHTML = (captain ? `
+      <div class="captain"><img src="/pinya_logo.jpg" alt="" onerror="this.style.visibility='hidden'" />
+        <div><h3>${esc(captain.name)}</h3><p>${esc(String(captain.lines || 'Punong Barangay').split('|')[0])}</p></div></div>` : '')
+      + (others.length ? `<div class="officials">${others.map(card).join('')}</div>` : '<p class="empty">The list of officials will appear here.</p>');
+
+    // services
+    $('#docList').innerHTML = DOCS.map(d => `<li><div><b>${esc(d.type)}</b><p>${esc(d.text)}</p></div><button class="btn btn-quiet btn-sm" data-go="portal/request">Request</button></li>`).join('')
+      + `<li><div><b>Another document</b><p>Need something not listed? Choose “Other” when you request and describe it.</p></div><button class="btn btn-quiet btn-sm" data-go="portal/request">Request</button></li>`;
+
+    $('#facList').innerHTML = pub.facilities.length ? pub.facilities.map(f => {
+      const booked = pub.bookedDates.filter(b => b.item === 'Facility: ' + f.name).map(b => niceDate(b.date));
+      return `<li><div><b>${esc(f.name)}</b><p>${esc(f.category || '')}${f.capacity ? ' · Holds ' + esc(f.capacity) : ''}${booked.length ? '<br />Already booked: ' + esc(booked.join(', ')) : ''}</p></div>
+        <div><span class="pill${f.status === 'Available' ? '' : ' warn'}">${esc(f.status || 'Available')}</span> <button class="btn btn-quiet btn-sm" data-go="portal/reserve">Reserve</button></div></li>`;
+    }).join('') : '<li><p class="empty">No facilities listed.</p></li>';
+
+    $('#eqList').innerHTML = pub.equipment.length
+      ? `<table class="simple"><thead><tr><th>Item</th><th>Available</th><th>Total</th><th>Condition</th></tr></thead><tbody>${pub.equipment.map(e => `<tr><td>${esc(e.name)}</td><td><b>${esc(e.available)}</b></td><td>${esc(e.total)}</td><td>${esc(e.condition || '')}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="empty">No equipment listed.</p>';
+  }
+
+  // ---------- resident portal ----------
+  function segment(options, active, attr) {
+    return `<div class="seg" role="tablist">${options.map(([id, label]) => `<button role="tab" ${attr}="${id}" aria-selected="${id === active}">${esc(label)}</button>`).join('')}</div>`;
+  }
+
+  function renderPortal() {
+    const body = $('#portalBody');
+    if (!me) {
+      $('#portalTitle').textContent = 'Resident portal';
+      $('#portalSub').textContent = 'Log in to request documents and reserve facilities, or register as a new resident.';
+      const sub = current.sub === 'register' ? 'register' : 'login';
+      body.innerHTML = segment([['login', 'Log in'], ['register', 'Register']], sub, 'data-sub') + '<div id="authForm"></div>';
+      $$('[data-sub]', body).forEach(b => b.addEventListener('click', () => go('portal/' + b.dataset.sub)));
+      sub === 'register' ? renderRegister() : renderLogin();
+      return;
+    }
+    $('#portalTitle').textContent = 'Hello, ' + me.resident.fullName.split(' ')[0];
+    $('#portalSub').textContent = 'Barangay ID ' + (me.resident.barangayId || '—');
+    const sub = ['overview', 'request', 'reserve', 'account'].includes(current.sub) ? current.sub : 'overview';
+    body.innerHTML = segment([['overview', 'Overview'], ['request', 'Request a document'], ['reserve', 'Reserve'], ['account', 'Account']], sub, 'data-sub') + '<div id="portalPane"></div>';
+    $$('[data-sub]', body).forEach(b => b.addEventListener('click', () => go('portal/' + b.dataset.sub)));
+    ({ overview: renderOverview, request: renderRequest, reserve: renderReserve, account: renderAccount })[sub]();
+  }
+
+  function renderLogin() {
+    $('#authForm').innerHTML = `
+      <form class="box narrow stack" id="loginForm" novalidate>
+        <label>Barangay ID, email or mobile number<input id="lgId" autocomplete="username" required /></label>
+        <label>Password<input id="lgPw" type="password" autocomplete="current-password" required /></label>
+        <button class="btn btn-blue" type="submit">Log in</button>
+        <p class="msg" id="lgMsg" role="alert"></p>
+        <p style="margin:0;color:var(--muted);font-size:.92rem">No account yet? <button type="button" class="btn-link" data-go="portal/register" style="background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0;text-decoration:underline">Register as a resident</button>. Registered earlier at the Barangay Hall? Use your Barangay ID and your birthdate (YYYY-MM-DD) as the password, then set your own password under Account.</p>
+      </form>`;
+    $('#loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('#lgMsg'); msg.className = 'msg'; msg.textContent = 'Logging in…';
+      const r = await api('POST', '/api/resident/login', { identifier: $('#lgId').value, secret: $('#lgPw').value });
+      if (!r.ok) { msg.className = 'msg err'; msg.textContent = r.data.message || 'Could not log in.'; return; }
+      me = r.data; renderTop(); go(me.needsPassword ? 'portal/account' : 'portal/overview');
+      toast('Welcome, ' + me.resident.fullName.split(' ')[0] + '.');
+    });
+  }
+
+  function renderRegister() {
+    const ids = ['PhilSys National ID', "Driver's License", 'UMID', 'Passport', "Voter's ID", 'Postal ID', 'Senior Citizen ID', 'PWD ID', 'School ID', 'Other valid government ID'];
+    $('#authForm').innerHTML = `
+      <form class="box narrow stack" id="regForm" novalidate>
+        <div class="notice info">After you register you get a Validation No. You become a resident once the barangay verifies you with one valid ID.</div>
+        <label>Full name <small>First, middle and last name</small><input id="rgName" autocomplete="name" required /></label>
+        <div class="row2">
+          <label>Birthdate<input id="rgBirth" type="date" max="${today()}" required /></label>
+          <label>Sex<select id="rgSex"><option>Female</option><option>Male</option></select></label>
+        </div>
+        <div class="row2">
+          <label>Civil status<select id="rgCivil"><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></label>
+          <label>Address in Barangay Pinya <small>Purok and street</small><input id="rgAddr" autocomplete="street-address" required /></label>
+        </div>
+        <div class="row2">
+          <label>Mobile number<input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX-XXX-XXXX" /></label>
+          <label>Email <small>Optional if you gave a mobile number</small><input id="rgMail" type="email" autocomplete="email" /></label>
+        </div>
+        <fieldset>
+          <legend>How do you want to be verified?</legend>
+          <label class="choice"><input type="radio" name="via" value="walk-in" checked /> <span>Walk in to the Barangay Hall with one valid ID</span></label>
+          <label class="choice"><input type="radio" name="via" value="phone" /> <span>Verify by phone call to my mobile number</span></label>
+          <label class="choice"><input type="radio" name="via" value="email" /> <span>Verify by email</span></label>
+        </fieldset>
+        <label>Valid ID you will show <small>We only note the type of ID, never the number</small>
+          <select id="rgId">${ids.map(i => `<option>${esc(i)}</option>`).join('')}</select></label>
+        <div class="row2">
+          <label>Password <small>At least 6 characters</small><input id="rgPw" type="password" autocomplete="new-password" minlength="6" required /></label>
+          <label>Confirm password<input id="rgPw2" type="password" autocomplete="new-password" required /></label>
+        </div>
+        <button class="btn btn-gold" type="submit">Submit registration</button>
+        <p class="msg" id="rgMsg" role="alert"></p>
+      </form>`;
+    $('#regForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('#rgMsg'); msg.className = 'msg';
+      if ($('#rgPw').value !== $('#rgPw2').value) { msg.className = 'msg err'; msg.textContent = 'The two passwords do not match.'; return; }
+      const btn = e.submitter; btn.disabled = true; msg.textContent = 'Sending…';
+      const r = await api('POST', '/api/register', {
+        fullName: $('#rgName').value, birthdate: $('#rgBirth').value, gender: $('#rgSex').value, civilStatus: $('#rgCivil').value,
+        address: $('#rgAddr').value, contact: $('#rgPhone').value, email: $('#rgMail').value, password: $('#rgPw').value,
+        verifyVia: $('input[name="via"]:checked').value, idType: $('#rgId').value
+      });
+      btn.disabled = false;
+      if (!r.ok) { msg.className = 'msg err'; msg.textContent = r.data.message || 'Could not send your registration.'; return; }
+      const via = $('input[name="via"]:checked').value;
+      $('#authForm').innerHTML = `
+        <div class="box narrow">
+          <h3>Registration received</h3>
+          <p style="margin-top:10px">Your Validation No. is:</p>
+          <p><span class="valno">${esc(r.data.validationNo)}</span></p>
+          <p><b>Write this number down.</b> You need it to be verified.</p>
+          <ol style="padding-left:20px;line-height:1.7">
+            <li>${via === 'walk-in' ? 'Go to the Barangay Hall, Purok 1, with one valid ID and this number.' : via === 'phone' ? 'Keep your phone on. The barangay office will call the mobile number you gave.' : 'Watch your inbox. The barangay office will contact you at the email you gave.'}</li>
+            <li>After the office verifies you, log in with your email or mobile number and your password. Your Barangay ID is assigned at verification.</li>
+          </ol>
+          <button class="btn btn-blue" data-go="portal/login">Go to log in</button>
+        </div>`;
+    });
+  }
+
+  function statusPill(status) {
+    const cls = { Pending: 'warn', Approved: 'blue', Issued: '', Returned: 'grey', Declined: 'bad' }[status] ?? 'grey';
+    const label = { Pending: 'Waiting for approval', Approved: 'Approved', Issued: 'Ready for pickup', Returned: 'Returned', Declined: 'Declined' }[status] || status;
+    return `<span class="pill ${cls}">${esc(label)}</span>`;
+  }
+
+  function renderOverview() {
+    const r = me.resident;
+    const requests = me.certRequests || [];
+    const bookings = me.bookings || [];
+    $('#portalPane').innerHTML = `
+      ${me.needsPassword ? '<div class="notice">You are still using your birthdate as your password. <button class="btn btn-sm btn-gold" data-go="portal/account">Set a password</button></div>' : ''}
+      <div class="grid2">
+        <div style="display:grid;gap:24px">
+          <div class="box"><h3>My document requests</h3>
+            ${requests.length ? `<table class="simple" style="margin-top:12px"><thead><tr><th>Document</th><th>Requested</th><th>Status</th></tr></thead><tbody>${requests.map(q => `<tr><td><b>${esc(q.docType.replace(/^Other: /, ''))}</b><br /><span style="color:var(--muted)">${esc(q.purpose)}</span>${q.note ? `<br /><span style="color:var(--red)">${esc(q.note)}</span>` : ''}</td><td>${esc(niceDate(q.dateRequested))}</td><td>${statusPill(q.status)}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">No requests yet. <button class="btn btn-sm btn-quiet" data-go="portal/request">Request a document</button></p>'}
+          </div>
+          <div class="box"><h3>My reservations</h3>
+            ${bookings.length ? `<table class="simple" style="margin-top:12px"><thead><tr><th>What</th><th>Date</th><th>Status</th></tr></thead><tbody>${bookings.map(b => `<tr><td><b>${esc(String(b.item).replace(/^(Facility|Equipment): /, ''))}</b>${b.qty > 1 ? ' × ' + esc(b.qty) : ''}</td><td>${esc(niceDate(b.date))}</td><td>${statusPill(b.status)}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">No reservations yet. <button class="btn btn-sm btn-quiet" data-go="portal/reserve">Reserve a facility</button></p>'}
+          </div>
+        </div>
+        <aside class="box"><h3>My details</h3>
+          <dl class="facts" style="margin-top:14px">
+            <dt>Name</dt><dd>${esc(r.fullName)}</dd>
+            <dt>Barangay ID</dt><dd>${esc(r.barangayId || '—')}</dd>
+            <dt>Birthdate</dt><dd>${esc(niceDate(r.birthdate))}</dd>
+            <dt>Civil status</dt><dd>${esc(r.civilStatus || '—')}</dd>
+            <dt>Address</dt><dd>${esc(r.address || '—')}</dd>
+            <dt>Contact</dt><dd>${esc(r.contact || r.email || '—')}</dd>
+          </dl>
+          <p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">To correct your details, visit the Barangay Hall.</p>
+        </aside>
+      </div>`;
+  }
+
+  async function refreshMe() {
+    const r = await api('GET', '/api/resident/me');
+    if (r.data && r.data.success) me = r.data; else me = null;
+    renderTop();
+  }
+
+  function renderRequest() {
+    $('#portalPane').innerHTML = `
+      <form class="box narrow stack" id="reqForm" novalidate>
+        <h3>Request a document</h3>
+        <p style="margin:0;color:var(--muted)">The barangay reviews every request. When it is ready, you will see “Ready for pickup” in your portal.</p>
+        <label>Document
+          <select id="rqDoc">${DOCS.map(d => `<option>${esc(d.type)}</option>`).join('')}<option value="Other">Other (describe below)</option></select></label>
+        <label id="rqOtherWrap" hidden>Which document do you need?<input id="rqOther" maxlength="80" placeholder="e.g. Certificate of Good Moral Character" /></label>
+        <div id="rqBizWrap" hidden class="stack">
+          <label>Business name<input id="rqBizName" maxlength="120" /></label>
+          <label>Business location<input id="rqBizLoc" maxlength="160" /></label>
+        </div>
+        <label>Purpose<input id="rqPurpose" maxlength="200" placeholder="e.g. Employment, scholarship, medical assistance" required /></label>
+        <button class="btn btn-gold" type="submit">Send request</button>
+        <p class="msg" id="rqMsg" role="alert"></p>
+      </form>`;
+    const sync = () => {
+      const v = $('#rqDoc').value;
+      $('#rqOtherWrap').hidden = v !== 'Other';
+      $('#rqBizWrap').hidden = v !== 'Barangay Business Clearance';
+    };
+    $('#rqDoc').addEventListener('change', sync); sync();
+    $('#reqForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('#rqMsg'); msg.className = 'msg'; msg.textContent = 'Sending…';
+      const docType = $('#rqDoc').value;
+      const r = await api('POST', '/api/certificate-requests', {
+        docType, otherDoc: $('#rqOther').value, purpose: $('#rqPurpose').value, businessName: $('#rqBizName').value, businessLocation: $('#rqBizLoc').value
+      });
+      if (!r.ok) { msg.className = 'msg err'; msg.textContent = r.data.message || 'Could not send your request.'; if (r.status === 401) { me = null; renderTop(); } return; }
+      await refreshMe(); toast('Request sent. The barangay will review it.'); go('portal/overview');
+    });
+  }
+
+  function renderReserve() {
+    const facs = pub.facilities.map(f => `<option value="Facility: ${esc(f.name)}" data-kind="fac">${esc(f.name)}</option>`).join('');
+    const eqs = pub.equipment.map(e => `<option value="Equipment: ${esc(e.name)}" data-kind="eq" data-max="${esc(e.available)}">${esc(e.name)} (${esc(e.available)} available)</option>`).join('');
+    $('#portalPane').innerHTML = `
+      <form class="box narrow stack" id="resForm" novalidate>
+        <h3>Reserve a facility or equipment</h3>
+        <p style="margin:0;color:var(--muted)">Requests are approved by the barangay. Dates already booked are shown under Services.</p>
+        <label>What do you need?<select id="rsItem"><optgroup label="Facilities">${facs}</optgroup><optgroup label="Equipment">${eqs}</optgroup></select></label>
+        <div class="row2">
+          <label id="rsQtyWrap">Quantity <small id="rsQtyHint"></small><input id="rsQty" type="number" min="1" value="1" /></label>
+          <label>Date<input id="rsDate" type="date" min="${today()}" value="${today()}" required /></label>
+        </div>
+        <label>Purpose<input id="rsPurpose" maxlength="300" placeholder="e.g. Birthday party, community meeting" required /></label>
+        <button class="btn btn-gold" type="submit">Send reservation</button>
+        <p class="msg" id="rsMsg" role="alert"></p>
+      </form>`;
+    const sync = () => {
+      const opt = $('#rsItem').selectedOptions[0];
+      const isEq = opt.dataset.kind === 'eq';
+      $('#rsQtyWrap').hidden = !isEq;
+      if (isEq) { $('#rsQty').max = opt.dataset.max; $('#rsQtyHint').textContent = '(up to ' + opt.dataset.max + ')'; } else { $('#rsQty').value = 1; }
+    };
+    $('#rsItem').addEventListener('change', sync); sync();
+    $('#resForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('#rsMsg'); msg.className = 'msg'; msg.textContent = 'Sending…';
+      const r = await api('POST', '/api/appointments', { item: $('#rsItem').value, qty: Number($('#rsQty').value) || 1, date: $('#rsDate').value, purpose: $('#rsPurpose').value });
+      if (!r.ok) { msg.className = 'msg err'; msg.textContent = r.data.message || 'Could not send your reservation.'; if (r.status === 401) { me = null; renderTop(); } return; }
+      await refreshMe(); toast('Reservation sent. The barangay will review it.'); go('portal/overview');
+    });
+  }
+
+  function renderAccount() {
+    $('#portalPane').innerHTML = `
+      <form class="box narrow stack" id="pwForm" novalidate>
+        <h3>${me.needsPassword ? 'Set your password' : 'Change your password'}</h3>
+        <label>${me.needsPassword ? 'Current password: your birthdate (YYYY-MM-DD)' : 'Current password'}<input id="pwCur" type="${me.needsPassword ? 'text' : 'password'}" autocomplete="current-password" required /></label>
+        <label>New password <small>At least 6 characters</small><input id="pwNew" type="password" autocomplete="new-password" required /></label>
+        <button class="btn btn-blue" type="submit">Save password</button>
+        <p class="msg" id="pwMsg" role="alert"></p>
+      </form>
+      <p style="margin-top:20px"><button class="btn btn-quiet" id="logoutBtn">Log out</button></p>`;
+    $('#logoutBtn').addEventListener('click', logout);
+    $('#pwForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('#pwMsg'); msg.className = 'msg'; msg.textContent = 'Saving…';
+      const r = await api('POST', '/api/resident/password', { current: $('#pwCur').value, next: $('#pwNew').value });
+      if (!r.ok) { msg.className = 'msg err'; msg.textContent = r.data.message || 'Could not save your password.'; return; }
+      await refreshMe(); toast('Password saved.'); go('portal/overview');
+    });
+  }
+
+  async function logout() {
+    await api('POST', '/api/resident/logout');
+    me = null; renderTop(); go('home'); toast('You have logged out.');
+  }
+
+  // ---------- start ----------
+  async function start() {
+    $('#year').textContent = new Date().getFullYear();
+    const [p, m] = await Promise.all([api('GET', '/api/public'), api('GET', '/api/resident/me')]);
+    if (p.ok) pub = p.data;
+    else toast(p.data.message || 'Could not load the latest information.', true);
+    if (m.data && m.data.success) me = m.data;
+    renderTop(); renderPublic();
+    const hash = location.hash.replace('#', '');
+    go(hash || 'home');
+  }
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.replace('#', '') || 'home';
+    const [tab, sub] = h.split('/');
+    if (tab !== current.tab || (sub || '') !== current.sub) go(h);
+  });
+  start();
+})();
+</script>
+</body>
+</html>
